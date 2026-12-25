@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use LocQHL in your research, please cite it as below."
+message: "If you use LocQHL or VeriLocQ in your research, please cite the paper below."
 title: "LocQHL: A Rocq Mechanization of a Hoare-Style Program Logic for LOCC Quantum Protocols"
 abstract: >-
   A Hoare-style program logic for LOCC (Local Operations and Classical
@@ -21,3 +21,26 @@ keywords:
   - Hoare logic
   - Rocq
   - formal verification
+preferred-citation:
+  type: article
+  title: "A Framework for Compositional Verification of LOCC Quantum Protocols"
+  authors:
+    - family-names: Chang
+      given-names: Le
+    - family-names: Ye
+      given-names: Kevin
+    - family-names: Liu
+      given-names: Junyi
+    - family-names: Wu
+      given-names: Xiaodi
+    - family-names: Ying
+      given-names: Mingsheng
+    - family-names: Tao
+      given-names: Runzhou
+  year: 2026
+  journal: "arXiv preprint arXiv:2612.30042"
+  url: "https://arxiv.org/abs/2612.30042"
+  identifiers:
+    - type: other
+      value: "arXiv:2612.30042"
+      description: "arXiv identifier"

@@ -2,14 +2,19 @@
 
 [![CI](https://github.com/VerifiedQC/LocQHL/actions/workflows/ci.yml/badge.svg)](https://github.com/VerifiedQC/LocQHL/actions/workflows/ci.yml)
 [![VeriLocQ](https://github.com/VerifiedQC/LocQHL/actions/workflows/verilocq.yml/badge.svg)](https://github.com/VerifiedQC/LocQHL/actions/workflows/verilocq.yml)
+[![arXiv](https://img.shields.io/badge/arXiv-2612.30042-b31b1b.svg)](https://arxiv.org/abs/2612.30042)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Rocq](https://img.shields.io/badge/Rocq-9.2-orange.svg)](https://rocq-prover.org/)
 
 LocQHL is a Hoare-style program logic for **LOCC** (Local Operations and
 Classical Communication) quantum protocols.  This repository contains its
 mechanization in the [Rocq Prover](https://rocq-prover.org/) and the automated
-verifier VeriLocQ.  It accompanies the LocQHL paper, and the theorem, figure,
-section and table numbers below are the paper's.
+verifier VeriLocQ.
+
+It accompanies the paper
+[*A Framework for Compositional Verification of LOCC Quantum Protocols*](https://arxiv.org/abs/2612.30042)
+by Le Chang, Kevin Ye, Junyi Liu, Xiaodi Wu, Mingsheng Ying and Runzhou Tao.
+The theorem, figure, section and table numbers below are the paper's.
 
 | Folder | Contents |
 | --- | --- |
@@ -154,14 +159,19 @@ The vendored [QuantumLib](https://github.com/inQWIRE/QuantumLib) under
 
 ## Citation
 
-A machine-readable [`CITATION.cff`](CITATION.cff) is provided; a BibTeX entry:
+If you use LocQHL or VeriLocQ in your research, please cite the paper,
+[A Framework for Compositional Verification of LOCC Quantum Protocols](https://arxiv.org/abs/2612.30042).
+A machine-readable [`CITATION.cff`](CITATION.cff) is provided.
 
 ```bibtex
-@misc{locqhl,
-  title        = {{LocQHL}: A Rocq Mechanization of a Hoare-Style Program Logic
-                  for {LOCC} Quantum Protocols},
-  year         = {2026},
-  howpublished = {\url{https://github.com/VerifiedQC/LocQHL}},
-  note         = {Rocq development, Apache-2.0}
+@article{chang2026locqhl,
+  title         = {A Framework for Compositional Verification of {LOCC} Quantum Protocols},
+  author        = {Chang, Le and Ye, Kevin and Liu, Junyi and Wu, Xiaodi and
+                   Ying, Mingsheng and Tao, Runzhou},
+  year          = {2026},
+  eprint        = {2612.30042},
+  archivePrefix = {arXiv},
+  primaryClass  = {quant-ph},
+  journal       = {arXiv preprint arXiv:2612.30042}
 }
 ```
