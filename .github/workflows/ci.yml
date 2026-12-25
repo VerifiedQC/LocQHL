@@ -1,7 +1,10 @@
 name: CI
 
-# Started by hand (Actions → CI → Run workflow).
+# Runs on every push to main and on every pull request, and can be started by hand.
 on:
+  push:
+    branches: [main]
+  pull_request:
   workflow_dispatch:
 
 # Cancel superseded runs on the same ref.

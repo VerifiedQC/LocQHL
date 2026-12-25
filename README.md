@@ -1,5 +1,7 @@
 # LocQHL
 
+[![CI](https://github.com/VerifiedQC/LocQHL/actions/workflows/ci.yml/badge.svg)](https://github.com/VerifiedQC/LocQHL/actions/workflows/ci.yml)
+[![VeriLocQ](https://github.com/VerifiedQC/LocQHL/actions/workflows/verilocq.yml/badge.svg)](https://github.com/VerifiedQC/LocQHL/actions/workflows/verilocq.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Rocq](https://img.shields.io/badge/Rocq-9.2-orange.svg)](https://rocq-prover.org/)
 
