@@ -1,0 +1,72 @@
+# Vendored dependency
+-R third_party/QuantumLib QuantumLib
+
+# The mechanization
+-Q Core Locqhl.Core
+-Q CaseStudies Locqhl.CaseStudies
+
+# --- QuantumLib (dependency) ---
+third_party/QuantumLib/CauchySchwarz.v
+third_party/QuantumLib/Complex.v
+third_party/QuantumLib/Kronecker.v
+third_party/QuantumLib/Matrix.v
+third_party/QuantumLib/Modulus.v
+third_party/QuantumLib/Pad.v
+third_party/QuantumLib/PermutationAutomation.v
+third_party/QuantumLib/PermutationInstances.v
+third_party/QuantumLib/PermutationsBase.v
+third_party/QuantumLib/Prelim.v
+third_party/QuantumLib/Proportional.v
+third_party/QuantumLib/Quantum.v
+third_party/QuantumLib/RealAux.v
+third_party/QuantumLib/RowColOps.v
+third_party/QuantumLib/Summation.v
+third_party/QuantumLib/VecSet.v
+third_party/QuantumLib/VectorStates.v
+third_party/QuantumLib/Bits.v
+third_party/QuantumLib/PermutationMatrices.v
+third_party/QuantumLib/Permutations.v
+third_party/QuantumLib/Polynomial.v
+third_party/QuantumLib/Ctopology.v
+third_party/QuantumLib/Polar.v
+third_party/QuantumLib/FTA.v
+third_party/QuantumLib/Eigenvectors.v
+
+# --- Core ---
+Core/Syntax.v
+Core/ListFacts.v
+Core/QuantumActions.v
+Core/SemanticDomain.v
+Core/Semantics.v
+Core/WellFormed.v
+Core/Assertions.v
+Core/Rules.v
+Core/TraceFacts.v
+Core/Denotation.v
+Core/SoundnessFacts.v
+Core/Configurations.v
+Core/Distributed.v
+Core/DistributedTot.v
+Core/Soundness.v
+Core/WlpFacts.v
+Core/ProgCompleteness.v
+Core/Completeness.v
+Core/SchedulerIndependence.v
+Core/Main.v
+
+# --- Case studies ---
+CaseStudies/Common.v
+CaseStudies/BellComplete.v
+CaseStudies/Teleportation.v
+CaseStudies/SwapComplete.v
+CaseStudies/EntanglementSwapping.v
+CaseStudies/NonlocalCNOTComplete.v
+CaseStudies/NonlocalCNOT.v
+CaseStudies/RSP.v
+CaseStudies/PhaseChoice.v
+CaseStudies/DiagPred.v
+CaseStudies/Derived.v
+CaseStudies/Distillation.v
+CaseStudies/Blocks.v
+CaseStudies/GoodLocal.v
+CaseStudies/DistillGood.v

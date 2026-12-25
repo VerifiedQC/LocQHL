@@ -1,0 +1,14 @@
+.git
+.github
+*.vo
+*.vok
+*.vos
+*.glob
+*.aux
+.Makefile.coq.d
+Makefile.coq
+Makefile.coq.conf
+CoqMakefile.conf
+.lia.cache
+.nia.cache
+.nra.cache

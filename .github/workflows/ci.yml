@@ -1,0 +1,33 @@
+name: CI
+
+# Started by hand (Actions → CI → Run workflow).
+on:
+  workflow_dispatch:
+
+# Cancel superseded runs on the same ref.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Builds the vendored QuantumLib, Core/ and CaseStudies/ inside the pinned official
+      # Rocq 9.2 image (rocq/rocq-prover:9.2), then runs the admit gate. The action mounts the
+      # repo and runs `script` with opam env active as the image user.
+      - name: Build and check (Rocq 9.2)
+        uses: coq-community/docker-coq-action@v1
+        with:
+          custom_image: 'rocq/rocq-prover:9.2'
+          # The workspace is checked out root-owned but the image runs as the non-root `rocq`
+          # user; take ownership so `rocq makefile`/`make` can write the build products.
+          before_script: |
+            sudo chown -R "$(whoami):$(whoami)" .
+          install: |            # QuantumLib is vendored; no external opam deps.
+            true
+          script: |
+            make
+            bash scripts/check-admits.sh

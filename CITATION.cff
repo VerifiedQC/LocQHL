@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use LocQHL in your research, please cite it as below."
+title: "LocQHL: A Rocq Mechanization of a Hoare-Style Program Logic for LOCC Quantum Protocols"
+abstract: >-
+  A Hoare-style program logic for LOCC (Local Operations and Classical
+  Communication) quantum protocols, mechanized in the Rocq Prover: the
+  language, its operational semantics, the assertion language and the proof
+  system, with machine-checked proofs of soundness, scheduler independence and
+  relative completeness, and six case studies (teleportation, entanglement
+  swapping, entanglement distillation, non-local CNOT, remote state preparation
+  and phase choice).  The repository also contains VeriLocQ, an automated
+  verifier for LocQHL triples.
+type: software
+authors:
+  - name: "The LocQHL developers (University of Maryland)"
+repository-code: "https://github.com/VerifiedQC/LocQHL"
+license: Apache-2.0
+keywords:
+  - quantum program logic
+  - LOCC
+  - Hoare logic
+  - Rocq
+  - formal verification

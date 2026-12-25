@@ -1,0 +1,83 @@
+program Distillation {
+  process Alice {
+    array a_c, a_t;
+    nat kA;
+    bit mA, rA;
+    bool doneA, sentA, recvA;
+
+    kA := 0;
+    rA := 0;
+    doneA := false;
+    CNOT[a_c[kA],a_t[kA]];
+    mA := M[a_t[kA]];
+    sentA := false;
+    recvA := false;
+    do
+      [] send: not doneA and not sentA; c_A!mA ->
+        sentA := true;
+        if sentA and recvA then
+          if mA = rA then doneA := true;
+          else
+            kA := kA + 1;
+            CNOT[a_c[kA],a_t[kA]];
+            mA := M[a_t[kA]];
+            sentA := false;
+            recvA := false;
+          fi;
+        fi;
+      [] receive: not doneA and not recvA; c_B?rA ->
+        recvA := true;
+        if sentA and recvA then
+          if mA = rA then doneA := true;
+          else
+            kA := kA + 1;
+            CNOT[a_c[kA],a_t[kA]];
+            mA := M[a_t[kA]];
+            sentA := false;
+            recvA := false;
+          fi;
+        fi;
+    od
+  }
+  ||
+  process Bob {
+    array b_c, b_t;
+    nat kB;
+    bit mB, rB;
+    bool doneB, sentB, recvB;
+
+    kB := 0;
+    rB := 0;
+    doneB := false;
+    CNOT[b_c[kB],b_t[kB]];
+    mB := M[b_t[kB]];
+    sentB := false;
+    recvB := false;
+    do
+      [] send: not doneB and not sentB; c_B!mB ->
+        sentB := true;
+        if sentB and recvB then
+          if mB = rB then doneB := true;
+          else
+            kB := kB + 1;
+            CNOT[b_c[kB],b_t[kB]];
+            mB := M[b_t[kB]];
+            sentB := false;
+            recvB := false;
+          fi;
+        fi;
+      [] receive: not doneB and not recvB; c_A?rB ->
+        recvB := true;
+        if sentB and recvB then
+          if mB = rB then doneB := true;
+          else
+            kB := kB + 1;
+            CNOT[b_c[kB],b_t[kB]];
+            mB := M[b_t[kB]];
+            sentB := false;
+            recvB := false;
+          fi;
+        fi;
+    od
+  }
+}

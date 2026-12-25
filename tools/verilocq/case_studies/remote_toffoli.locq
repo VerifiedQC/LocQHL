@@ -1,0 +1,59 @@
+program RemoteToffoli {
+
+  gate Phase {
+    0: (I+Z)/2 + (1+i)/sqrt(2)*(I-Z)/2;
+    1: (I+Z)/2 + (1-i)/sqrt(2)*(I-Z)/2;
+  }
+  gate Prep {
+    0: I;
+    1: X;
+    2: H;
+    3: ((I+Z)/2 + i*(I-Z)/2)*H;
+  }
+
+  process Alice {
+    qubit C,D,A;
+    int c in 0..3;
+    int d in 0..3;
+    int pA in 0..2;
+    bit m,s;
+    H[A];
+    CNOT[D,A];
+    Phase(1)[A];
+    CNOT[C,A];
+    Phase(0)[A];
+    CNOT[D,A];
+    Phase(1)[A];
+    CNOT[C,A];
+    Phase(0)[D];
+    Phase(0)[A];
+    H[A];
+    CNOT[C,D];
+    Phase(0)[C];
+    Phase(1)[D];
+    CNOT[C,D];
+    m := M[A];
+    pA := 0;
+    do
+      [] send_control: pA=0; control!m -> pA := 1;
+      [] receive_phase: pA=1; phase?s ->
+        if s=1 then H[D]; CNOT[C,D]; H[D]; fi;
+        pA := 2;
+    od
+  } || process Bob {
+    qubit B,Q;
+    int t in 0..3;
+    int pB in 0..2;
+    bit r,z;
+    pB := 0;
+    do
+      [] receive_control: pB=0; control?r ->
+        if r=1 then X[B]; fi;
+        CNOT[B,Q];
+        H[B];
+        z := M[B];
+        pB := 1;
+      [] send_phase: pB=1; phase!z -> pB := 2;
+    od
+  }
+}

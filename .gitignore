@@ -1,0 +1,13 @@
+*.aux
+*.glob
+*.vo
+*.vok
+*.vos
+.Makefile.coq.d
+.lia.cache
+.nia.cache
+.nra.cache
+Makefile.coq
+Makefile.coq.conf
+CoqMakefile.conf
+.DS_Store
